@@ -92,6 +92,16 @@ npx turbo lint type-check
 npx turbo dev --filter="webamp"
 ```
 
+### Docker Quick Start
+Using NGINX web server on port 8080 by default
+```bash
+# Clone the Repo
+git clone https://github.com/captbaritone/webamp.git
+
+# Build the container and start in detached mode
+docker compose -f webamp/docker-compose.yml up -d
+```
+
 ### Package Dependencies
 
 The monorepo dependency graph is automatically managed by Turborepo:
