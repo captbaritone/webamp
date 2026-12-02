@@ -4,6 +4,18 @@
 # ---- Build stage ----
 FROM node:22-alpine AS builder
 
+# Install build dependencies required by some native packages (e.g. optipng-bin)
+RUN apk add --no-cache \
+    zlib-dev \
+    build-base \
+    autoconf \
+    automake \
+    libtool \
+    nasm \
+    python3 \
+    make \
+    g++
+
 # Enable corepack and install the exact pnpm version used by the project
 RUN corepack enable && corepack prepare pnpm@9.12.0 --activate
 
