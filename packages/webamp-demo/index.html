@@ -114,6 +114,42 @@
       ga("create", "UA-96948-19", "auto");
       ga("set", "anonymizeIp", true);
       ga("send", "pageview");
+
+      // How many visitors could run a WebGPU visualizer versus a WebGL 2 one,
+      // once per session, a little after load (requesting an adapter can
+      // start the GPU process). The result is the event name, for example
+      // gpu_adapter_gl2 or gpu_no_api_gl2, which analytics.js forwards to the
+      // GA4 property; no custom dimensions needed.
+      addEventListener("load", function () {
+        setTimeout(function () {
+          try {
+            if (sessionStorage.getItem("gpu_check")) return;
+          } catch (e) {}
+          // Release the context right away: browsers cap how many can be
+          // live, and Milkdrop needs one.
+          var gl = document.createElement("canvas").getContext("webgl2");
+          var gl2 = !!gl;
+          var lose = gl && gl.getExtension("WEBGL_lose_context");
+          if (lose) lose.loseContext();
+          function send(webgpu) {
+            ga("send", "event", "GPU", "gpu_" + webgpu + (gl2 ? "_gl2" : "_nogl2"), {
+              nonInteraction: true,
+            });
+            try {
+              sessionStorage.setItem("gpu_check", "1");
+            } catch (e) {}
+          }
+          if (!navigator.gpu) return send("no_api");
+          navigator.gpu.requestAdapter().then(
+            function (adapter) {
+              send(adapter ? "adapter" : "no_adapter");
+            },
+            function () {
+              send("error");
+            }
+          );
+        }, 2000);
+      });
     </script>
     <script type="text/javascript">
       // If we can load faster than half a second, don't bother showing the loading indicator.
