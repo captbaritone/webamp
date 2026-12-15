@@ -124,13 +124,20 @@
         setTimeout(function () {
           try {
             if (sessionStorage.getItem("gpu_check")) return;
-            sessionStorage.setItem("gpu_check", "1");
           } catch (e) {}
-          var gl2 = !!document.createElement("canvas").getContext("webgl2");
+          // Release the context right away: browsers cap how many can be
+          // live, and Milkdrop needs one.
+          var gl = document.createElement("canvas").getContext("webgl2");
+          var gl2 = !!gl;
+          var lose = gl && gl.getExtension("WEBGL_lose_context");
+          if (lose) lose.loseContext();
           function send(webgpu) {
             ga("send", "event", "GPU", "gpu_" + webgpu + (gl2 ? "_gl2" : "_nogl2"), {
               nonInteraction: true,
             });
+            try {
+              sessionStorage.setItem("gpu_check", "1");
+            } catch (e) {}
           }
           if (!navigator.gpu) return send("no_api");
           navigator.gpu.requestAdapter().then(
