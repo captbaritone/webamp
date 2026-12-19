@@ -16,7 +16,7 @@
     "butterchurn": "3.0.0-beta.5",
     "butterchurn-presets": "3.0.0-beta.4",
     "jszip": "^3.10.1",
-    "music-metadata": "^11.6.0",
+    "music-metadata": "^13.6.4",
     "webamp": "^2.3.0"
   }
 }
