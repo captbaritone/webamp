@@ -1,0 +1,16 @@
+# docker-compose.yml for running the Webamp demo
+version: "3.8"
+
+services:
+  webamp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: webamp:latest
+    container_name: webamp
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+    # Optional: add environment variables or volumes if you customize further
+    # environment:
+    #   - NODE_ENV=production

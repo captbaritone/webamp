@@ -1,0 +1,20 @@
+# .dockerignore
+# Exclude files not needed for the Docker build
+
+node_modules
+**/node_modules
+dist
+**/dist
+build
+**/build
+.git
+.gitignore
+*.md
+.env*
+.DS_Store
+coverage
+**/coverage
+.turbo
+**/.turbo
+netlify.toml
+.github
