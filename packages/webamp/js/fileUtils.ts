@@ -1,9 +1,45 @@
 import invariant from "invariant";
 import { IMetadataApi } from "./types";
-import { IAudioMetadata } from "music-metadata-browser"; // Import music-metadata type definitions
+import { IAudioMetadata } from "music-metadata"; // Import music-metadata type definitions
 import * as Utils from "./utils";
 
 type MediaDataType = string | ArrayBuffer | Blob;
+
+// The file size allows music-metadata to find tags at the end of a file, and to
+// calculate the bitrate.
+// https://github.com/Borewit/music-metadata/issues/2455
+function getFileInfo(response: Response): { size: number } | undefined {
+  // The length of a compressed response is not the size of the file
+  if (response.headers.has("Content-Encoding")) {
+    return undefined;
+  }
+  const size = Number(response.headers.get("Content-Length"));
+  return size > 0 ? { size } : undefined;
+}
+
+async function fetchOk(url: string): Promise<Response> {
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`Failed to fetch URL: ${url}, status: ${response.status}`);
+  }
+  return response;
+}
+
+async function parseResponse<T>(
+  response: Response,
+  parse: (webStream: ReadableStream<Uint8Array>) => Promise<T>
+): Promise<T> {
+  const webStream = response.body;
+  if (webStream == null) {
+    throw new Error("Response body is null, cannot parse metadata.");
+  }
+  try {
+    return await parse(webStream);
+  } finally {
+    // Stop downloading once we have the tags
+    webStream.cancel().catch(() => {});
+  }
+}
 
 export async function genMediaTags(
   file: MediaDataType,
@@ -15,7 +51,6 @@ export async function genMediaTags(
   );
 
   const options = {
-    duration: true,
     skipPostHeaders: true, // avoid unnecessary data to be read
   };
 
@@ -24,28 +59,24 @@ export async function genMediaTags(
       "parseWebStream" in musicMetadata &&
       typeof musicMetadata.parseWebStream === "function"
     ) {
-      const response = await fetch(file);
-      if (!response.ok) {
-        throw new Error(
-          `Failed to fetch URL: ${file}, status: ${response.status}`
+      const { parseWebStream } = musicMetadata;
+      const parse = (response: Response, fileInfo?: { size: number }) =>
+        parseResponse(response, (webStream) =>
+          parseWebStream(webStream, fileInfo, options)
         );
+
+      const response = await fetchOk(file);
+      const fileInfo = getFileInfo(response);
+      try {
+        return await parse(response, fileInfo);
+      } catch (e) {
+        // For another origin we can't see if the response was compressed, in
+        // which case the size was wrong.
+        if (fileInfo == null || response.type !== "cors") {
+          throw e;
+        }
+        return parse(await fetchOk(file));
       }
-
-      // https://github.com/Borewit/music-metadata/issues/2455
-      // There's currently an issue where some URLs will fail to parse id3 tags
-      // when using parseWebStream. This approach can work around it. However,
-      // My current assumption is that this is an issue mostly specific to that
-      // individual file and not a wide spread issue, but if we find it happens
-      // more broadly we can deopt to using parseBlob as below.
-
-      // const blob = await response.blob();
-      // return musicMetadata.parseBlob(blob, options);
-
-      const webStream = response.body;
-      if (webStream == null) {
-        throw new Error("Response body is null, cannot parse metadata.");
-      }
-      return musicMetadata.parseWebStream(webStream, undefined, options);
     }
     if (
       "fetchFromUrl" in musicMetadata &&

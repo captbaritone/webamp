@@ -10,6 +10,8 @@ If you want access to the changes in this section before they are officially rel
 
 ### Improvements
 
+- Reading the tags of a track no longer downloads the whole file, unless it has no tags at the start. Tags show up sooner.
+- Tags at the end of a file, such as ID3v1, are now read for tracks loaded by URL, if the server sends a `Content-Length`.
 - Toggle buttons (Shuffle, Repeat, the EQ and playlist window toggles, and the equalizer's On and Auto buttons) now expose their state to screen readers with `aria-pressed`.
 - Webamp's buttons can now be reached with Tab and activated with Enter or Space, and screen readers announce them as buttons with names that match their existing tooltips (for example "Play" or "Toggle Shuffle"). Buttons without a tooltip, like the equalizer's "On" and "Auto", now have names too.
 - The Milkdrop window now has a stable id, `#milkdrop-window`, like `#main-window`, `#equalizer-window` and `#playlist-window`.
@@ -21,6 +23,7 @@ If you want access to the changes in this section before they are officially rel
 
 ### Bug Fixes
 
+- Update `music-metadata` from 11.6.0 to 13.6.4. This reads tags from more files, and corrects the bitrate shown for many MP3s.
 - Fix TypeScript types for the `webamp/butterchurn` entrypoint, which pointed at a file that is not included in the package.
 - Fix TypeScript types under `moduleResolution: "node16"` or `"nodenext"`, where the default export of each entrypoint was typed as a namespace rather than the `Webamp` class.
 - Fix skins with a `region.txt` (custom window shapes) being cut off in Firefox when Webamp is scaled with CSS `zoom`: the window shape didn't scale with the window, so only part of the main and equalizer windows showed.
