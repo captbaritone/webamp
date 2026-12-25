@@ -30,12 +30,12 @@ export function parser(arrayBuffer: ArrayBuffer): EqfData {
     const nameStart = i;
     const nameEnd = nameStart + 257; // Str is fixed length
     // Str is null terminated
-    while (arr[i] !== 0 && i <= nameEnd) {
+    while (i < nameEnd && arr[i] !== 0) {
       i++;
     }
     preset.name = String.fromCharCode.apply(
       null,
-      Array.from(arr.slice(nameStart, i))
+      Array.from(arr.slice(nameStart, i), (byte) => byte & 0xff)
     );
     i = nameEnd; // Skip over any unused bytes
 
