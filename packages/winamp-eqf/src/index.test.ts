@@ -105,6 +105,42 @@ describe("creator byte-for-byte", () => {
 });
 
 describe("integration", () => {
+  test("preserves high-byte characters in preset names", () => {
+    const data = parser(
+      bufferToArrayBuffer(
+        readFileSync(join(__dirname, "../sample_data/random.EQF"))
+      )
+    );
+    data.presets[0].name = "Café";
+    expect(parser(creator(data)).presets[0].name).toBe("Café");
+  });
+
+  test("rejects names that exceed the fixed name field", () => {
+    const data = parser(
+      bufferToArrayBuffer(
+        readFileSync(join(__dirname, "../sample_data/random.EQF"))
+      )
+    );
+    data.presets[0].name = "x".repeat(256);
+    data.presets.push({ ...data.presets[0], name: "second" });
+    expect(parser(creator(data)).presets).toEqual(data.presets);
+    data.presets[0].name += "x";
+    expect(() => creator(data)).toThrow();
+  });
+
+  test("limits an unterminated name to its field", () => {
+    const data = parser(
+      bufferToArrayBuffer(
+        readFileSync(join(__dirname, "../sample_data/random.EQF"))
+      )
+    );
+    data.presets[0].name = "x".repeat(256);
+    const bytes = new Uint8Array(creator(data));
+    bytes[31 + 256] = 120;
+    bytes[31 + 257] = 1;
+    expect(parser(bytes.buffer).presets[0].name).toBe("x".repeat(257));
+  });
+
   test("can parse and recreate Winamp's sample file", () => {
     const buffer = readFileSync(
       join(__dirname, "../sample_data/winamp_sample.q1")

@@ -23,6 +23,9 @@ export function creator(data: CreateEqfData): ArrayBuffer {
   }
 
   data.presets.forEach((preset) => {
+    if (preset.name.length >= PRESET_LENGTH) {
+      throw new Error("EQF preset name must not exceed 256 characters");
+    }
     // Add preset name
     let k = 0;
     for (; k < preset.name.length; k++) {
