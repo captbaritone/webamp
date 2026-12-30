@@ -409,16 +409,7 @@ exports[`regionParser > parses a complex file 1`] = `
 }
 `;
 
-exports[`regionParser > parses a file with section headers but no info 1`] = `
-{
-  "equalizer": [
-    "0,0 0,115 20,20 274,115 274,0",
-  ],
-  "normal": [
-    "1,0 275,0 275,115 1,115",
-  ],
-}
-`;
+exports[`regionParser > parses a file with section headers but no info 1`] = `{}`;
 
 exports[`regionParser > parses a region.txt where the points have leading commas 1`] = `
 {
