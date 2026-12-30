@@ -29,7 +29,6 @@
     "tinyqueue": "^3.0.0",
     "@types/react": "^18.0.26",
     "@types/react-dom": "^18.0.10",
-    "rollup-plugin-polyfill-node": "^0.13.0",
     "typescript": "^5.6.2",
     "vite": "^5.2.12",
     "webamp": "workspace:*",

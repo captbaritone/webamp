@@ -522,9 +522,6 @@ importers:
       reselect:
         specifier: ^3.0.1
         version: 3.0.1
-      rollup-plugin-polyfill-node:
-        specifier: ^0.13.0
-        version: 0.13.0(rollup@4.45.0)
       strtok3:
         specifier: ^10.10.1
         version: 10.10.1
@@ -3279,15 +3276,6 @@ packages:
     resolution: {integrity: sha512-4pbcU4J/nS+zuHk+c+OL3WtmEQhqxlZ9uqfjQMQDOHOPld7PsCd8k5LWs8h5wjwJN7MgnAn768F2sDxEP4eNFQ==}
     peerDependencies:
       rollup: ^1.20.0 || ^2.0.0
-
-  '@rollup/plugin-inject@5.0.5':
-    resolution: {integrity: sha512-2+DEJbNBoPROPkgTDNe8/1YXWcqxbN5DTjASVIOx8HS+pITXushyNiBV56RB08zuptzz8gT3YfkqriTBVycepg==}
-    engines: {node: '>=14.0.0'}
-    peerDependencies:
-      rollup: ^1.20.0||^2.0.0||^3.0.0||^4.0.0
-    peerDependenciesMeta:
-      rollup:
-        optional: true
 
   '@rollup/plugin-json@4.1.0':
     resolution: {integrity: sha512-yfLbTdNS6amI/2OpmbiBoW12vngr5NW2jCJVZSBEz+H5KfUJZ2M7sDjk0U6GOOdCWFVScShte29o9NezJ53TPw==}
@@ -11657,11 +11645,6 @@ packages:
   rollup-plugin-node-polyfills@0.2.1:
     resolution: {integrity: sha512-4kCrKPTJ6sK4/gLL/U5QzVT8cxJcofO0OU74tnB19F40cmuAKSzH5/siithxlofFEjwvw1YAhPmbvGNA6jEroA==}
 
-  rollup-plugin-polyfill-node@0.13.0:
-    resolution: {integrity: sha512-FYEvpCaD5jGtyBuBFcQImEGmTxDTPbiHjJdrYIp+mFIwgXiXabxvKUK7ZT9P31ozu2Tqm9llYQMRWsfvTMTAOw==}
-    peerDependencies:
-      rollup: ^1.20.0 || ^2.0.0 || ^3.0.0 || ^4.0.0
-
   rollup-plugin-polyfill-node@0.6.2:
     resolution: {integrity: sha512-gMCVuR0zsKq0jdBn8pSXN1Ejsc458k2QsFFvQdbHoM0Pot5hEnck+pBP/FDwFS6uAi77pD3rDTytsaUStsOMlA==}
     peerDependencies:
@@ -16965,14 +16948,6 @@ snapshots:
       magic-string: 0.25.9
       rollup: 2.37.1
 
-  '@rollup/plugin-inject@5.0.5(rollup@4.45.0)':
-    dependencies:
-      '@rollup/pluginutils': 5.1.0(rollup@4.45.0)
-      estree-walker: 2.0.2
-      magic-string: 0.30.10
-    optionalDependencies:
-      rollup: 4.45.0
-
   '@rollup/plugin-json@4.1.0(rollup@2.37.1)':
     dependencies:
       '@rollup/pluginutils': 3.1.0(rollup@2.37.1)
@@ -17054,14 +17029,6 @@ snapshots:
       picomatch: 2.3.1
     optionalDependencies:
       rollup: 4.18.0
-
-  '@rollup/pluginutils@5.1.0(rollup@4.45.0)':
-    dependencies:
-      '@types/estree': 1.0.8
-      estree-walker: 2.0.2
-      picomatch: 2.3.1
-    optionalDependencies:
-      rollup: 4.45.0
 
   '@rollup/rollup-android-arm-eabi@4.18.0':
     optional: true
@@ -27333,11 +27300,6 @@ snapshots:
   rollup-plugin-node-polyfills@0.2.1:
     dependencies:
       rollup-plugin-inject: 3.0.2
-
-  rollup-plugin-polyfill-node@0.13.0(rollup@4.45.0):
-    dependencies:
-      '@rollup/plugin-inject': 5.0.5(rollup@4.45.0)
-      rollup: 4.45.0
 
   rollup-plugin-polyfill-node@0.6.2(rollup@2.37.1):
     dependencies:
