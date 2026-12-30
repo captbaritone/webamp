@@ -40,9 +40,9 @@ export default function ClipPaths({ children }: Props) {
             clipPathUnits="objectBoundingBox"
             transform={`scale(${1 / width} ${1 / height})`}
           >
-            {polygons.map((points, i) => (
-              <polygon points={points} key={i} />
-            ))}
+            {/* A single path, since like in Winamp a polygon drawn in the
+            opposite direction cuts a hole in the ones it overlaps. */}
+            <path d={polygons.map((points) => `M${points}Z`).join("")} />
           </clipPath>
         ))}
       </defs>

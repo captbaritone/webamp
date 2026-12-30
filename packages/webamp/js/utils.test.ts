@@ -249,6 +249,18 @@ bar = baz
     expect(actual).toEqual(expected);
   });
 
+  it("uses the first of repeated sections and keys", () => {
+    const actual = parseIni(`
+[foo]
+bar = 1
+bar = 2
+[foo]
+bar = 3
+baz = 4
+`);
+    expect(actual).toEqual({ foo: { bar: "1" } });
+  });
+
   it("can parse a pledit.txt file with quotes", () => {
     const pledit = fixture("PLEDIT_WITH_QUOTES.TXT");
     const actual = parseIni(pledit);

@@ -30,6 +30,8 @@ If you want access to the changes in this section before they are officially rel
 - Fix a memory leak when changing skins: each skin loaded into a Webamp instance (for example with [`webamp.setSkinFromUrl(url)`](./06_API/03_instance-methods.md#setskinfromurlurl-string-void)) kept a few small objects alive until the instance was disposed, so a long-lived instance that changes skins many times grew without limit. Unsubscribing from [`webamp.onTrackDidChange(cb)`](./06_API/03_instance-methods.md#ontrackdidchangecb-trackinfo-loadedurltrack--null--void---void) had the same problem.
 - Fix "Crop" in the playlist's Remove menu throwing an error instead of removing the unselected tracks. It had been broken since 2.2.0.
 - Fix Webamp making the page about 18px taller than its content. The element Webamp adds to the end of `<body>` to hold skin window shapes took up a line of height, so a page that otherwise exactly fit the viewport could scroll.
+- Match Winamp more closely for skins with a `region.txt` (custom window shapes). Overlapping polygons can now cut holes, tabs are accepted between numbers, and a section with too few or too many points is ignored instead of hiding part or all of the window.
+- When a section or key is repeated in a skin's `region.txt` or `pledit.txt`, use the first one, like Winamp.
 
 ## 2.3.1
 

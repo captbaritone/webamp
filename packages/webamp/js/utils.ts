@@ -103,8 +103,10 @@ export const parseViscolors = (text: string): string[] => {
 const SECTION_REGEX = /^\s*\[(.+?)\]\s*$/;
 const PROPERTY_REGEX = /^\s*([^;][^=]*)\s*=\s*(.*)\s*$/;
 
+// Like Windows, and thus Winamp, if a section or a key within a section is
+// repeated, the first one is used.
 export const parseIni = (text: string): IniData => {
-  let section: string, match;
+  let section: { [key: string]: string }, match;
   return text.split(/[\r\n]+/g).reduce((data: IniData, line) => {
     if ((match = line.match(PROPERTY_REGEX)) && section != null) {
       const key = match[1].trim().toLowerCase();
@@ -117,10 +119,11 @@ export const parseIni = (text: string): IniData => {
         // TODO: What about escaped quotes?
         // TODO: What about unbalanced quotes?
         .replace(/(^")|("$)|(^')|('$)/g, "");
-      data[section][key] = value;
+      section[key] ??= value;
     } else if ((match = line.match(SECTION_REGEX))) {
-      section = match[1].trim().toLowerCase();
-      data[section] = {};
+      const name = match[1].trim().toLowerCase();
+      section = {};
+      data[name] ??= section;
     }
     return data;
   }, {});

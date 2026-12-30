@@ -59,4 +59,34 @@ describe("regionParser", () => {
     );
     expect(regionParser(regionTxt)).toMatchSnapshot();
   });
+  it("accepts tabs between the numbers", () => {
+    const regionTxt =
+      "[Normal]\nNumPoints=3\t,3\nPointList=0\t,0\t11\t,0\t11\t,1\t,22\t,0\t33\t,0\t33\t,1";
+    expect(regionParser(regionTxt)).toEqual({
+      normal: ["0,0 11,0 11,1", "22,0 33,0 33,1"],
+    });
+  });
+  it("ignores a comment after the numbers", () => {
+    const regionTxt =
+      "[Normal]\nNumPoints=3 ; 1 polygon\nPointList=0,0 9,0 9,9 ; 3 points";
+    expect(regionParser(regionTxt)).toEqual({ normal: ["0,0 9,0 9,9"] });
+  });
+  // Winamp shows the whole window in each of these cases.
+  it.each([
+    ["a polygon has no points", "3,0", "0,0 9,0 9,9"],
+    ["a polygon has one point", "3,1", "0,0 9,0 9,9 5,5"],
+    ["there are too few points", "3,3", "0,0 9,0 9,9 5,5"],
+    ["there are too many points", "3", "0,0 9,0 9,9 5,5"],
+    ["a coordinate is missing", "3", "0,0 9,0 9"],
+  ])("ignores a section if %s", (_, numPoints, pointList) => {
+    const regionTxt = `
+[Normal]
+NumPoints=${numPoints}
+PointList=${pointList}
+[Equalizer]
+NumPoints=3
+PointList=0,0 9,0 9,9
+`;
+    expect(regionParser(regionTxt)).toEqual({ equalizer: ["0,0 9,0 9,9"] });
+  });
 });
