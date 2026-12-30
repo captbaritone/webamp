@@ -8,8 +8,10 @@ import { visualizer } from "rollup-plugin-visualizer";
 import replace from "@rollup/plugin-replace";
 import postcssOptimizeDataUriPngs from "./postcss-optimize-data-uri-pngs.mjs";
 import atImport from "postcss-import";
-import nodePolyfills from "rollup-plugin-polyfill-node";
 import path from "node:path";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
 
 export function getPlugins({ minify, outputFile }) {
   const plugins = [
@@ -19,6 +21,7 @@ export function getPlugins({ minify, outputFile }) {
       preventAssignment: true,
     }),
     stripInlineSuffix(),
+    trimDependencies(),
     // https://rollupjs.org/troubleshooting/#warning-treating-module-as-external-dependency
     // TODO: We could offer a version which does not inline React/React-DOM
     nodeResolve({
@@ -27,9 +30,6 @@ export function getPlugins({ minify, outputFile }) {
       // Skip deep resolution for better performance
       dedupe: ["react", "react-dom"],
     }),
-    // Needed for music-metadata-browser in the Webamp bundle which depends upon
-    // being able to use some polyfillable node APIs
-    nodePolyfills(),
     typescript({
       compilerOptions: {
         jsx: "react-jsx",
@@ -92,6 +92,41 @@ function stripInlineSuffix() {
       }
 
       return null; // Return null to let other plugins handle the path if not modified
+    },
+  };
+}
+
+// Leaves out the parts of our dependencies which Webamp does not use, and which
+// can not be tree-shaken.
+function trimDependencies() {
+  const emptyId = "\0empty";
+  return {
+    name: "trim-dependencies",
+    resolveId(source, importer) {
+      // JSZip's prebuilt browser bundle can't be trimmed, so use its modules.
+      if (source === "jszip") {
+        return path.join(
+          path.dirname(require.resolve("jszip/package.json")),
+          "lib/index.js"
+        );
+      }
+      if (importer != null && /[\\/]jszip[\\/]lib[\\/]/.test(importer)) {
+        // We only read zip files, so the code for compressing is not needed.
+        if (source === "pako") {
+          return this.resolve("pako/lib/inflate.js", importer);
+        }
+        // Only used to offer Node streams. JSZip handles it being unavailable.
+        if (source === "readable-stream") {
+          return emptyId;
+        }
+      }
+      return null;
+    },
+    load(id) {
+      if (id === emptyId) {
+        return "export default {};";
+      }
+      return null;
     },
   };
 }

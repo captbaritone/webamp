@@ -158,7 +158,6 @@ async function build() {
           const message = warning.message || "";
           // Skip warnings for known external library circular dependencies
           if (
-            message.includes("polyfill-node") ||
             message.includes("readable-stream") ||
             message.includes("jszip") ||
             message.includes("music-metadata") ||
