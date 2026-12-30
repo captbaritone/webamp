@@ -134,11 +134,25 @@ function PresetOverlay({ height, width }: Props) {
           togglePresetOverlay();
           e.stopPropagation();
           break;
+        default:
+          // Like MilkDrop, a letter jumps to the first preset starting with it.
+          if (/^[a-z]$/i.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) {
+            const letter = e.key.toLowerCase();
+            const presetIndex = presetKeys.findIndex((name) =>
+              name.toLowerCase().startsWith(letter)
+            );
+            if (presetIndex !== -1) {
+              setSelectedListIndex(listIndexFromPresetIndex(presetIndex));
+            }
+            e.stopPropagation();
+          }
+          break;
       }
     },
     [
       loadLocalDir,
       maxListIndex,
+      presetKeys,
       requestPresetAtIndex,
       selectedListIndex,
       togglePresetOverlay,
@@ -163,7 +177,10 @@ function PresetOverlay({ height, width }: Props) {
       ref={handleNode}
       tabIndex={-1}
       style={OUTER_WRAPPER_STYLE}
-      onKeyDown={handleFocusedKeyboardInput}
+      // The Milkdrop window has its own hotkeys (H, L, R, T...) on a native
+      // listener, which runs before React's bubble phase. Capturing lets the
+      // overlay handle a key first.
+      onKeyDownCapture={handleFocusedKeyboardInput}
     >
       <div
         style={{

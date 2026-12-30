@@ -65,6 +65,8 @@ When Milkdrop visualization is focused, the following additional hotkeys are ava
 | T                 | Show Track Title Message    |
 | Scroll Lock / F14 | Toggle Preset Cycling       |
 
+While the preset overlay is open, typing a letter jumps to the first preset that starts with it, and Escape closes the overlay.
+
 ## Easter Egg
 
 Webamp emulates the original Winamp's Easter egg. If you type "nullsoft", letter by letter, pressing `<esc>` after each letter "L" to dismiss the open file dialog, you will toggle Webamp into and out of "Easter Egg Mode". In this mode, a custom skin-defined title bar is shown in the main window.
