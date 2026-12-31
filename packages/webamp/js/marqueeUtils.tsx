@@ -10,7 +10,8 @@ export const getBalanceText = (balance: number): string => {
   return `Balance: ${Math.abs(balance)}% ${direction}`;
 };
 
-export const getVolumeText = (volume: number): string => `Volume: ${volume}%`;
+export const getVolumeText = (volume: number): string =>
+  `Volume: ${Math.round(volume)}%`;
 
 export const getPositionText = (
   duration: number,

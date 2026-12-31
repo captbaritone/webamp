@@ -43,6 +43,12 @@ export const WINDOW_RESIZE_SEGMENT_HEIGHT = 29;
 export const WINDOW_HEIGHT = 116;
 export const WINDOW_WIDTH = 275;
 export const TRACK_HEIGHT = 13;
+
+// One notch of a mouse wheel can be anything from 4 pixels (turned slowly on
+// macOS) to 120, so wheel events are scaled by their size up to a limit.
+export const WHEEL_PIXELS_PER_VOLUME_PERCENT = 4;
+export const MAX_VOLUME_PERCENT_PER_WHEEL_EVENT = 5;
+export const MAX_TRACKS_PER_WHEEL_EVENT = 3;
 export const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 
 export const DEFAULT_SKIN = baseSkin;
