@@ -32,6 +32,7 @@ If you want access to the changes in this section before they are officially rel
 - Fix Webamp making the page about 18px taller than its content. The element Webamp adds to the end of `<body>` to hold skin window shapes took up a line of height, so a page that otherwise exactly fit the viewport could scroll.
 - Match Winamp more closely for skins with a `region.txt` (custom window shapes). Overlapping polygons can now cut holes, tabs are accepted between numbers, and a section with too few or too many points is ignored instead of hiding part or all of the window.
 - When a section or key is repeated in a skin's `region.txt` or `pledit.txt`, use the first one, like Winamp.
+- Draw the equalizer's On and Auto buttons with the same sizes as Winamp. In some skins a strip of the Auto button was drawn in the wrong state.
 
 ## 2.3.1
 
