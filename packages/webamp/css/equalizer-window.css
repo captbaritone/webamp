@@ -70,7 +70,7 @@
 
 #webamp #on {
   position: absolute;
-  width: 26px;
+  width: 25px;
   height: 12px;
   top: 18px;
   left: 14px;
@@ -78,10 +78,10 @@
 
 #webamp #auto {
   position: absolute;
-  width: 32px;
+  width: 33px;
   height: 12px;
   top: 18px;
-  left: 40px;
+  left: 39px;
 }
 
 #webamp #presets-context {
