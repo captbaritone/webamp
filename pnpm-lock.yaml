@@ -90,8 +90,8 @@ importers:
         specifier: ^3.10.1
         version: 3.10.1
       music-metadata:
-        specifier: ^13.6.4
-        version: 13.6.4
+        specifier: ^13.12.0
+        version: 13.12.0
       webamp:
         specifier: ^2.3.0
         version: 2.3.0
@@ -409,8 +409,8 @@ importers:
         specifier: ^4.17.21
         version: 4.17.21
       music-metadata:
-        specifier: ^13.6.4
-        version: 13.6.4
+        specifier: ^13.12.0
+        version: 13.12.0
       postcss:
         specifier: ^8.4.21
         version: 8.5.6
@@ -499,8 +499,8 @@ importers:
         specifier: ^0.1.6
         version: 0.1.6
       music-metadata:
-        specifier: ^13.6.4
-        version: 13.6.4
+        specifier: ^13.12.0
+        version: 13.12.0
       react:
         specifier: ^19.1.0
         version: 19.1.0
@@ -1451,8 +1451,8 @@ packages:
   '@bcoe/v8-coverage@0.2.3':
     resolution: {integrity: sha512-0hYQ8SB4Db5zvZB4axdMHGwEaQjkZzFjQiN9LVYvIFB2nSUHW9tYpxWriPrWDASIxiaXax83REcLxuSdnGPZtw==}
 
-  '@borewit/text-codec@0.2.3':
-    resolution: {integrity: sha512-49CycTz1aAZmvFcwkeFyhud1HUmRIB5Tabf7ALV+VA4Iu85MTfz2cUwzPagMFAdVBvrWdkCxG67I30tUwwpKsw==}
+  '@borewit/text-codec@1.0.0':
+    resolution: {integrity: sha512-pUdMADLizaWPvHsfdzbbOSjVwUoc6giqbMJlqXKNfWL9BlZ6ylKVDtHyb+AexhtlweGIsbobALKvhaBqbcq7fA==}
 
   '@colors/colors@1.5.0':
     resolution: {integrity: sha512-ooWCrlZP11i8GImSjTHYHLkvFDP48nS4+204nGb1RiX/WXYHmJA2III9/e2DWVabCESdW7hBAEzHRqUn9OUVvQ==}
@@ -9587,8 +9587,8 @@ packages:
   multipipe@0.1.2:
     resolution: {integrity: sha512-7ZxrUybYv9NonoXgwoOqtStIu18D1c3eFZj27hqgf5kBrBF8Q+tE8V0MW8dKM5QLkQPh1JhhbKgHLY9kifov4Q==}
 
-  music-metadata@13.6.4:
-    resolution: {integrity: sha512-bDAJE2adc/HaUAZMcbJuTgQal1I/jZpfc7CrS5Za1ufK2zFDCGJ69eDmlLlvetpcbBmypliRcCiKVy5nlcbrjA==}
+  music-metadata@13.12.0:
+    resolution: {integrity: sha512-2Olz2SEdmSBFiO8WPCZuofhGzH8ATurgEyep0HUKoPk0aXICGAT0to0PlGGIW3JBr3JRoG9mREjabMn1a76ElQ==}
     engines: {node: '>=20'}
 
   mute-stream@0.0.5:
@@ -12322,6 +12322,10 @@ packages:
     resolution: {integrity: sha512-uuXU2KlNtsS0DzVX2XrWkinJexA8aKUORvf4h1sbejC8YB572RgXo5iwo3hK/io/dEp77eR2101wHZF3Tm2z9A==}
     engines: {node: '>=18'}
 
+  strtok3@10.11.0:
+    resolution: {integrity: sha512-ptaGBJqEqycXA16kl4C/uJMfGQS/zfg0mMOmkBUUS4yFf8R5m98aZNkvStLS1EhF/B2bEHFLnxFuZGPo7PRVZQ==}
+    engines: {node: '>=18'}
+
   style-inject@0.3.0:
     resolution: {integrity: sha512-IezA2qp+vcdlhJaVm5SOdPPTUu0FCEqfNSli2vRuSIBbu5Nq5UvygTk/VzeCqfLz2Atj3dVII5QBKGZRZ0edzw==}
 
@@ -12585,8 +12589,8 @@ packages:
     resolution: {integrity: sha512-o5sSPKEkg/DIQNmH43V0/uerLrpzVedkUh8tGNvaeXpfpuwjKenlSox/2O/BTlZUtEe+JG7s5YhEz608PlAHRA==}
     engines: {node: '>=0.6'}
 
-  token-types@6.2.1:
-    resolution: {integrity: sha512-FxXI5//am2o0yQYSKpBU+suNWz6sQOL4Mtx8joVCQ506nnf8V/S/l+9iSH2FwDLK4EyHHf0eVv6U3P6okpKWdw==}
+  token-types@6.2.2:
+    resolution: {integrity: sha512-NKp83p861xYP2DLeZ64ZLr2sAge8ihIGMyt6f1Z5StZO52URrNN094/jATTFRWxJ/sIHnV2hhfitEZ83kgHYdA==}
     engines: {node: '>=14.16'}
 
   toml@3.0.0:
@@ -14643,7 +14647,7 @@ snapshots:
 
   '@bcoe/v8-coverage@0.2.3': {}
 
-  '@borewit/text-codec@0.2.3': {}
+  '@borewit/text-codec@1.0.0': {}
 
   '@colors/colors@1.5.0':
     optional: true
@@ -25023,13 +25027,13 @@ snapshots:
     dependencies:
       duplexer2: 0.0.2
 
-  music-metadata@13.6.4:
+  music-metadata@13.12.0:
     dependencies:
-      '@borewit/text-codec': 0.2.3
+      '@borewit/text-codec': 1.0.0
       '@tokenizer/token': 1.0.0
       media-typer: 2.0.0
-      strtok3: 10.10.1
-      token-types: 6.2.1
+      strtok3: 10.11.0
+      token-types: 6.2.2
       win-guid: 0.2.1
 
   mute-stream@0.0.5: {}
@@ -28216,6 +28220,10 @@ snapshots:
     dependencies:
       '@tokenizer/token': 1.0.0
 
+  strtok3@10.11.0:
+    dependencies:
+      '@tokenizer/token': 1.0.0
+
   style-inject@0.3.0: {}
 
   style-to-js@1.1.17:
@@ -28487,9 +28495,9 @@ snapshots:
 
   toidentifier@1.0.1: {}
 
-  token-types@6.2.1:
+  token-types@6.2.2:
     dependencies:
-      '@borewit/text-codec': 0.2.3
+      '@borewit/text-codec': 1.0.0
       '@tokenizer/token': 1.0.0
       ieee754: 1.2.1
 

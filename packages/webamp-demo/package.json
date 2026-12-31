@@ -17,7 +17,7 @@
     "jszip": "^3.10.1",
     "lodash": "^4.17.21",
     "milkdrop-preset-converter-aws": "^0.1.6",
-    "music-metadata": "^13.6.4",
+    "music-metadata": "^13.12.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "react-redux": "^8.0.5",
