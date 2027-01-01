@@ -1,6 +1,10 @@
-import { clamp } from "../utils";
+import { clamp, getWheelSteps, isZoomGesture } from "../utils";
 
-import { MEDIA_STATUS } from "../constants";
+import {
+  MAX_VOLUME_PERCENT_PER_WHEEL_EVENT,
+  MEDIA_STATUS,
+  WHEEL_PIXELS_PER_VOLUME_PERCENT,
+} from "../constants";
 import { openMediaFileDialog } from "./files";
 import { GetState, Dispatch, Thunk, Action } from "../types";
 import * as Selectors from "../selectors";
@@ -109,12 +113,17 @@ export function adjustVolume(volumeDiff: number): Thunk {
 }
 
 export function scrollVolume(e: WheelEvent): Thunk {
+  if (isZoomGesture(e)) {
+    return () => {};
+  }
   e.preventDefault();
-  return (dispatch, getState) => {
-    const currentVolume = getState().media.volume;
-    // Using pixels as percentage difference here is a bit arbitrary, but... oh well.
-    return dispatch(setVolume(currentVolume + e.deltaY));
-  };
+  return adjustVolume(
+    getWheelSteps(
+      e,
+      WHEEL_PIXELS_PER_VOLUME_PERCENT,
+      MAX_VOLUME_PERCENT_PER_WHEEL_EVENT
+    )
+  );
 }
 
 export function setBalance(balance: number): Action {

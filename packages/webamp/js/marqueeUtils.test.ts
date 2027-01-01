@@ -24,6 +24,9 @@ describe("getVolumeText", () => {
     const expected = "Volume: 50%";
     expect(actual).toEqual(expected);
   });
+  it("rounds to a whole percent", () => {
+    expect(MarqueeUtils.getVolumeText(77.6)).toEqual("Volume: 78%");
+  });
 });
 
 describe("getPositionText", () => {

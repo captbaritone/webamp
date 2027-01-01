@@ -34,6 +34,8 @@ If you want access to the changes in this section before they are officially rel
 - Match Winamp more closely for skins with a `region.txt` (custom window shapes). Overlapping polygons can now cut holes, tabs are accepted between numbers, and a section with too few or too many points is ignored instead of hiding part or all of the window.
 - When a section or key is repeated in a skin's `region.txt` or `pledit.txt`, use the first one, like Winamp.
 - Draw the equalizer's On and Auto buttons with the same sizes as Winamp. In some skins a strip of the Auto button was drawn in the wrong state.
+- Fix the mouse wheel changing the volume and scrolling the playlist too fast. One notch could take the volume from 0% to 100%. A typical notch now changes the volume by 5%, or scrolls the playlist by three tracks. ([#1225](https://github.com/captbaritone/webamp/issues/1225))
+- Pinching a trackpad, or using Ctrl and the mouse wheel, over the main or playlist window now zooms the page instead of changing the volume or scrolling the playlist. ([#1224](https://github.com/captbaritone/webamp/issues/1224))
 
 ## 2.3.1
 

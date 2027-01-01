@@ -166,6 +166,25 @@ export const percentToRange = (percent: number, min: number, max: number) =>
 export const percentToIndex = (percent: number, length: number): number =>
   percentToRange(percent, 0, length - 1);
 
+// Browsers report pinching a trackpad as a wheel event with `ctrlKey` set, the
+// same as Ctrl + wheel.
+export const isZoomGesture = (e: WheelEvent): boolean => e.ctrlKey;
+
+// The number of steps to take for a wheel event, up to `maxSteps`.
+export function getWheelSteps(
+  e: WheelEvent,
+  pixelsPerStep: number,
+  maxSteps: number
+): number {
+  // Firefox only reports pixels if `deltaY` is read before `deltaMode`.
+  const { deltaY } = e;
+  if (e.deltaMode !== WheelEvent.DOM_DELTA_PIXEL) {
+    // Lines or pages, which only a mouse wheel reports.
+    return Math.sign(deltaY) * maxSteps;
+  }
+  return clamp(deltaY / pixelsPerStep, -maxSteps, maxSteps);
+}
+
 const rebound =
   (oldMin: number, oldMax: number, newMin: number, newMax: number) =>
   (oldValue: number): number =>

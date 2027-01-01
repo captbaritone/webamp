@@ -1,7 +1,13 @@
-import { TRACK_HEIGHT } from "../constants";
+import { MAX_TRACKS_PER_WHEEL_EVENT, TRACK_HEIGHT } from "../constants";
 import * as Selectors from "../selectors";
 
-import { clamp, sort, findLastIndex } from "../utils";
+import {
+  clamp,
+  sort,
+  findLastIndex,
+  getWheelSteps,
+  isZoomGesture,
+} from "../utils";
 import { Thunk, Action } from "../types";
 
 export function cropPlaylist(): Thunk {
@@ -77,14 +83,23 @@ export function scrollNTracks(n: number): Thunk {
 }
 
 export function scrollPlaylistByDelta(e: WheelEvent): Thunk {
+  if (isZoomGesture(e)) {
+    return () => {};
+  }
   e.preventDefault();
   return (dispatch, getState) => {
     const state = getState();
-    if (Selectors.getOverflowTrackCount(state)) {
-      e.stopPropagation();
+    const overflow = Selectors.getOverflowTrackCount(state);
+    if (!overflow) {
+      return;
     }
-    const totalPixelHeight = state.playlist.trackOrder.length * TRACK_HEIGHT;
-    const percentDelta = (e.deltaY / totalPixelHeight) * 100;
+    e.stopPropagation();
+    const trackDelta = getWheelSteps(
+      e,
+      TRACK_HEIGHT,
+      MAX_TRACKS_PER_WHEEL_EVENT
+    );
+    const percentDelta = (trackDelta / overflow) * 100;
     dispatch({
       type: "SET_PLAYLIST_SCROLL_POSITION",
       position: clamp(
