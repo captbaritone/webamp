@@ -1,6 +1,10 @@
 import { HEADER, PRESET_VALUES } from "./constants.js";
 import { EqfData, EqfPreset } from "./types.js";
 
+const PRESET_NAME_LENGTH = 257;
+const HEADER_TRAILER_LENGTH = 4; // "<ctrl-z>!--"
+const PRESET_RECORD_LENGTH = PRESET_NAME_LENGTH + PRESET_VALUES.length;
+
 export function parser(arrayBuffer: ArrayBuffer): EqfData {
   const data: EqfData = {
     type: "",
@@ -8,6 +12,10 @@ export function parser(arrayBuffer: ArrayBuffer): EqfData {
   };
   let i = 0;
   const arr = new Int8Array(arrayBuffer);
+
+  if (arr.length < HEADER.length + HEADER_TRAILER_LENGTH) {
+    throw new Error("Invalid .eqf file.");
+  }
 
   // Parse header
   data.type = String.fromCharCode.apply(
@@ -20,15 +28,19 @@ export function parser(arrayBuffer: ArrayBuffer): EqfData {
   i += HEADER.length;
 
   // Skip "<ctrl-z>!--"
-  i += 4;
+  i += HEADER_TRAILER_LENGTH;
 
   // Get the presets
   while (i < arr.length) {
+    if (arr.length - i < PRESET_RECORD_LENGTH) {
+      throw new Error("Invalid .eqf file.");
+    }
+
     const preset: Partial<EqfPreset> = {};
 
     // Get the name
     const nameStart = i;
-    const nameEnd = nameStart + 257; // Str is fixed length
+    const nameEnd = nameStart + PRESET_NAME_LENGTH; // Str is fixed length
     // Str is null terminated
     while (i < nameEnd && arr[i] !== 0) {
       i++;

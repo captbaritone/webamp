@@ -69,6 +69,27 @@ describe("parser", () => {
     const arrayBuffer = bufferToArrayBuffer(buffer);
     expect(parser(arrayBuffer)).toMatchSnapshot();
   });
+
+  test("rejects files truncated in the header trailer or preset data", () => {
+    const buffer = readFileSync(join(__dirname, "../sample_data/random.EQF"));
+    const full = bufferToArrayBuffer(buffer);
+
+    // Truncated after "Winamp EQ library file v1.1" before the 4-byte "<ctrl-z>!--" trailer
+    expect(() => parser(full.slice(0, 27))).toThrow("Invalid .eqf file.");
+    expect(() => parser(full.slice(0, 30))).toThrow("Invalid .eqf file.");
+
+    // Valid header with zero presets is allowed
+    expect(parser(full.slice(0, 31)).presets).toEqual([]);
+
+    // Truncated inside the 257-byte preset name field
+    expect(() => parser(full.slice(0, 31 + 100))).toThrow("Invalid .eqf file.");
+
+    // Truncated inside the 11-byte equalizer band/preamp levels (previously yielded NaN)
+    expect(() => parser(full.slice(0, 31 + 257))).toThrow("Invalid .eqf file.");
+    expect(() => parser(full.slice(0, full.byteLength - 1))).toThrow(
+      "Invalid .eqf file."
+    );
+  });
 });
 
 describe("creator", () => {
